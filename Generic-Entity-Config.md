@@ -1,29 +1,29 @@
-KorGE-Fleks contains some generic config assets which can be used to build up more complex game objects. The existing config objects can be found in `korlibs.korge.fleks.entity.config`. These object classes contain 4 sections as shown below:
+KorGE-Fleks contains some generic entity config classes which can be used to ease build up of more complex game objects.
+The existing entity config classess can be found in `korlibs.korge.fleks.entity.config`. These classes contain 4 sections as shown below:
 
 ```kotlin
-object <EntityConfig> {
+data class MyEntityConfig(
+    override val name: String,  // (1)
 
-    // Config data classes
-    data class Config(
-        val <property>: String,
-        ...
-    ) : ConfigBase
+    // (2)
+    val <property>: String,
+    ...
 
-    // Identifiers for invokable functions
-    val <configureEntity> = Identifier("<configureEntity>")
+) : EntityConfig {
 
     // The actual (anonymous) configure function as a value object
-    private val <configureEntityFct> = fun(world: World, entity: Entity, config: Identifier) = with(world) {
+    private val configureEntity = fun(world: World, entity: Entity) : Entity = with(world) {
         val entityConfig = AssetStore.getEntityConfig<Config>(config.name)
         entity.configure {
-            it += SomeComponent(<property> = entityConfig.<property>)
+            // (3)
+            it += SomeComponent(<property> = this@MyEntityConnfig.<property>)
             ...
         }
-        entity
+        return entity
     }
 
-    // Init block which registers the configure function and its Identifier to the Invokable object store
+    // (4) Init block which registers the entity config in the EntityFactory
     init {
-        Invokable.register(<configureEntity>, <configureEntityFct>)
+        EntityFactory.register(this)
     }
 ```
