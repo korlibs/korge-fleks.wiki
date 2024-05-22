@@ -1,22 +1,34 @@
-KorGE-Fleks contains some generic entity config classes which can be used to ease build up of more complex game objects.
-The existing entity config classess can be found in `korlibs.korge.fleks.entity.config`. These classes contain 4 sections as shown below:
+KorGE-Fleks uses generic entity config classes for creating game objects dynamically out of some given configuration. That configuration comes usually out of a level map object layer from Tiled or LDtk.
+
+Some existing entity config data classes can be found in `korlibs.korge.fleks.entity.config`.
+
+For creating your own entity config data classes start with following code snippet and check the explanation below.
+
+Entity config data classes are derived from EntityConfig and contain 4 sections as shown below:
 
 ```kotlin
-data class MyEntityConfig(
-    override val name: String,  // (1)
+import com.github.quillraven.fleks.*
+import korlibs.korge.fleks.entity.*
 
-    // (2)
-    val <property>: String,
+data class MyEntityConfig(
+    override val name: String,  // (1) Name For the specific game object which is characterized by below config values
+
+    // (2) Specific game object config which shall be changeable from outside
+    val <property1>: String,
+    val <property2>: Int,
     ...
 
-) : EntityConfig {
+) : EntityFactory.EntityConfig {
 
     // The actual (anonymous) configure function as a value object
-    private val configureEntity = fun(world: World, entity: Entity) : Entity = with(world) {
-        val entityConfig = AssetStore.getEntityConfig<Config>(config.name)
+    override val configureEntity = fun(world: World, entity: Entity) : Entity = with(world) {
         entity.configure {
-            // (3)
-            it += SomeComponent(<property> = this@MyEntityConnfig.<property>)
+            // (3) Build up entity with components for specific game object as needed
+            it += SomeComponent(
+                      <property1> = this@MyEntityConnfig.<property1>,  // Take over specific game object config
+                      <property2> = this@MyEntityConnfig.<property2>
+                  )
+            it += AnotherComponent(staticValue = 42f)  // Static configuration for game object
             ...
         }
         return entity
@@ -26,4 +38,11 @@ data class MyEntityConfig(
     init {
         EntityFactory.register(this)
     }
+}
 ```
+
+Section (1) and (4) can be just taken over as is. 
+
+Section (2): 
+
+Section (3): 
