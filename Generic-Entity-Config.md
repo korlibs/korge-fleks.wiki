@@ -48,8 +48,13 @@ Section (2):
 Section (3): 
 
 
-## Life Template for Intellij IDE
+## Live Template for EntityConfig
 
+For saving some time to write `EntityConfig` data classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
+
+- Abbreviation: `fleksentityconfig`
+- Description: `creates a new EnityConfig data class for a Korge-fleks game`
+- Template text:
 ```kotlin
 data class $ENTITY_CONFIG$(
     override val name: String
@@ -68,3 +73,5 @@ data class $ENTITY_CONFIG$(
     }
 }
 ```
+
+Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally press the `Apply` button to save the changes.
