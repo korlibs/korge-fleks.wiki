@@ -46,3 +46,25 @@ Section (1) and (4) can be just taken over as is.
 Section (2): 
 
 Section (3): 
+
+
+## Life Template for Intellij IDE
+
+```kotlin
+data class $ENTITY_CONFIG$(
+    override val name: String
+) : EntityFactory.EntityConfig {
+
+    override val configureEntity = fun(world: World, entity: Entity) : Entity = with(world) {
+        
+        entity.configure {
+            
+        }
+        entity
+    }
+    
+    init {
+        EntityFactory.register(this)
+    }
+}
+```
