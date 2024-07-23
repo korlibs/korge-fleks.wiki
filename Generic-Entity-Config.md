@@ -66,7 +66,7 @@ data class $ENTITY_CONFIG$(
         entity.configure {
             
         }
-        entity
+        return entity
     }
     
     init {
