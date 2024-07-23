@@ -56,11 +56,12 @@ For saving some time to write `EntityConfig` data classes and also to make that 
 - Description: `creates a new EnityConfig data class for a Korge-fleks game`
 - Template text:
 ```kotlin
+@Serializable @SerialName("$ENTITY_CONFIG$")
 data class $ENTITY_CONFIG$(
     override val name: String
 ) : EntityFactory.EntityConfig {
 
-    override val configureEntity = fun(world: World, entity: Entity) : Entity = with(world) {
+    override fun World.entityConfigure(entity: Entity) : Entity {
         
         entity.configure {
             
