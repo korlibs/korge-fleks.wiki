@@ -14,14 +14,14 @@ data class MyEntityConfig(
     override val name: String,  // (1) Name For the specific game object which is characterized by below config values
 
     // (2) Specific game object config which shall be changeable from outside
-    val <property1>: String,
-    val <property2>: Int,
+    private val <property1>: String,
+    private val <property2>: Int,
     ...
 
 ) : EntityFactory.EntityConfig {
 
     // The actual (anonymous) configure function as a value object
-    override val configureEntity = fun(world: World, entity: Entity) : Entity = with(world) {
+    override fun World.entitycConfigure(entity: Entity) : Entity {
         entity.configure {
             // (3) Build up entity with components for specific game object as needed
             it += SomeComponent(
@@ -47,6 +47,9 @@ Section (2):
 
 Section (3): 
 
+## Layered EntityConfigs for common and specific part of game object config
+
+TODO: Explain how to use layered EntityConfig classes for game oject setup
 
 ## Live Template for EntityConfig
 
@@ -56,6 +59,10 @@ For saving some time to write `EntityConfig` data classes and also to make that 
 - Description: `creates a new EnityConfig data class for a Korge-fleks game`
 - Template text:
 ```kotlin
+import com.github.quillraven.fleks.*
+import korlibs.korge.fleks.entity.*
+import kotlinx.serialization.*
+
 @Serializable @SerialName("$ENTITY_CONFIG$")
 data class $ENTITY_CONFIG$(
     override val name: String
