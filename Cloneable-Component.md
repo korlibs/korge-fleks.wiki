@@ -1,3 +1,5 @@
+KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be cloneable for the SnapshotSerializerSystem. Thus, KorGE-Fleks Components are derived from CloneableComponent.
+
 ## Live Template for Cloneable Component
 
 For saving some time to write `Component` data classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
