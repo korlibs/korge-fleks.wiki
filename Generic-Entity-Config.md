@@ -68,6 +68,7 @@ data class $ENTITY_CONFIG$(
     override val name: String
 ) : EntityFactory.EntityConfig {
 
+    // Function for adding components to this entity
     override fun World.entityConfigure(entity: Entity) : Entity {
         
         entity.configure {
@@ -77,6 +78,7 @@ data class $ENTITY_CONFIG$(
     }
     
     init {
+        // Register entity config into entity factory for lookup by its name
         EntityFactory.register(this)
     }
 }
