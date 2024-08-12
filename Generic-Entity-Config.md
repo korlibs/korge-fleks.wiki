@@ -20,7 +20,7 @@ data class MyEntityConfig(
 
 ) : EntityFactory.EntityConfig {
 
-    // The actual (anonymous) configure function as a value object
+    // The configure function for setting up this entity with components and properties
     override fun World.entitycConfigure(entity: Entity) : Entity {
         entity.configure {
             // (3) Build up entity with components for specific game object as needed
