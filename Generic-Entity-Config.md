@@ -61,12 +61,13 @@ For saving some time to write `EntityConfig` data classes and also to make that 
 ```kotlin
 import com.github.quillraven.fleks.*
 import korlibs.korge.fleks.entity.*
+import korlibs.korge.fleks.utils.*
 import kotlinx.serialization.*
 
 @Serializable @SerialName("$ENTITY_CONFIG$")
 data class $ENTITY_CONFIG$(
     override val name: String
-) : EntityFactory.EntityConfig {
+) : EntityConfig {
 
     // Function for adding components to this entity
     override fun World.entityConfigure(entity: Entity) : Entity {
