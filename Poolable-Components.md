@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
  *                [reset] function and copy them in the [clone] function.
  */
 @Serializable @SerialName("$FLEKS_COMPONENT$")
-class $FLEKS_COMPONENT$(
+class $FLEKS_COMPONENT$ private constructor(
     val answer: Integer = 42
 ) : PoolableComponent<$FLEKS_COMPONENT$>() {
     override fun type() = $FLEKS_COMPONENT$
