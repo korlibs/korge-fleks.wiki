@@ -24,21 +24,21 @@ import kotlinx.serialization.Serializable
 class $FLEKS_COMPONENT$ private constructor(
     var answer: Int = 42
 ) : PoolableComponent<$FLEKS_COMPONENT$>() {
-    override fun type() = $FLEKS_COMPONENT$
+    override fun type() = $FLEKS_COMPONENT$Component
 
     companion object {
-        val $FLEKS_COMPONENT$ = componentTypeOf<$FLEKS_COMPONENT$>()
+        val $FLEKS_COMPONENT$Component = componentTypeOf<$FLEKS_COMPONENT$>()
 
-        fun World.$FLEKS_COMPONENT$(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
-            getPoolable($FLEKS_COMPONENT$).apply { config() }
+        fun World.$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
+            getPoolable($FLEKS_COMPONENT$Component).apply { config() }
 
-        fun InjectableConfiguration.add$FLEKS_COMPONENT$Pool(preAllocate: Int = 0) {
-            addPool($FLEKS_COMPONENT$, preAllocate) { $FLEKS_COMPONENT$() }
+        fun InjectableConfiguration.add$FLEKS_COMPONENT$ComponentPool(preAllocate: Int = 0) {
+            addPool($FLEKS_COMPONENT$Component, preAllocate) { $FLEKS_COMPONENT$() }
         }
     }
 
     override fun World.clone(): $FLEKS_COMPONENT$ =
-        getPoolable($FLEKS_COMPONENT$).apply {
+        getPoolable($FLEKS_COMPONENT$Component).apply {
             answer = this@$FLEKS_COMPONENT$.answer
         }
 
