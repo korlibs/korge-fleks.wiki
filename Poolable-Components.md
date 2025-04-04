@@ -1,5 +1,29 @@
 KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem. Thus, KorGE-Fleks Components are derived from `PoolableComponent`.
 
+## Properties in Components
+
+All provided components in KorGe-Fleks contain only basic property types like:
+
+- String
+- Number (Int, Float, Double)
+- Enum class (like Easing from KorGE)
+- Entity (Int value class)
+- Collections of above types in MutableLists and MutableMaps are also supported
+
+For simplicity all properties are independent of any KorGE-specific complex classes. Components do not contain any KorGE-related complex objects like `Views`, `Image`, `Camera`, etc.
+
+Also basic types from KorGE were taken over like the Easing enum class for the TweenAnimationSystem.
+
+## Rules
+
+There are some rules that needs to be followed when writing or extending Components for KorGE-Fleks:
+- Add only primitive types and mutable collections of primitive types
+- Add primitive types as `var`, so they can be reset by the Component Pools
+- Add only _mutable_ types of collections and as `val`, they will be cleared and reused by the Component Pools
+- Own data classes which are used as properties needs to implement PoolableData interface
+
+By following these rules all components will be easily serializable and poolable in KorGE-Fleks.
+
 ## Live Template for Poolable Component
 
 For saving some time to write `Component` classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
