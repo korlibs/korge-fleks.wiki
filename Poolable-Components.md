@@ -4,7 +4,7 @@ KorGE-Fleks is using a slightly expanded version of Fleks Components. Components
 
 All provided components in KorGe-Fleks contain only basic property types like:
 
-- String
+- PoolableString
 - Number (Int, Float, Double)
 - Enum class (like Easing from KorGE)
 - Entity (Int value class)
@@ -14,6 +14,22 @@ For simplicity all properties are independent of any KorGE-specific complex clas
 
 Also basic types from KorGE were taken over like the Easing enum class for the TweenAnimationSystem.
 
+## Data objects for PoolableComponents 
+
+### PoolableString
+Strings are saved in a StringPool and only references are used in components to avoid GC on the same strings which are going out of scope frequently.
+
+How to create a PoolableString:
+
+- Use extention `"...".toPoolableString()` on a String to create a new PoolableString conveniently.
+- Create PoolableString by calling `StringPool("...")` with the String as argument.
+
+### PoolableData
+
+Own data classes which are used in PoolableComponents need to implement `PoolableData<T>` interface.
+
+Make sure to call `clone` and `free` functions in the clone and reset functions of your components.
+
 ## Rules
 
 There are some rules that needs to be followed when writing or extending Components for KorGE-Fleks:
@@ -21,6 +37,7 @@ There are some rules that needs to be followed when writing or extending Compone
 - Add primitive types as `var`, so they can be reset by the Component Pools
 - Add only _mutable_ types of collections and as `val`, they will be cleared and reused by the Component Pools
 - Own data classes which are used as properties needs to implement PoolableData interface
+- Do not use Strings. Instead use PoolableString objects.
 
 By following these rules all components will be easily serializable and poolable in KorGE-Fleks.
 
