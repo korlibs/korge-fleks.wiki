@@ -1,4 +1,4 @@
-KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem. Thus, KorGE-Fleks Components are derived from `PoolableComponent`.
+KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem. Thus, KorGE-Fleks Components are derived from `Poolable<T>`.
 
 ## Properties in Components
 
@@ -14,7 +14,7 @@ For simplicity all properties are independent of any KorGE-specific complex clas
 
 Also basic types from KorGE were taken over like the Easing enum class for the TweenAnimationSystem.
 
-## Data objects for PoolableComponents 
+## Data objects for poolable Components 
 
 ### PoolableString
 Strings are saved in a StringPool and only references are used in components to avoid GC on the same strings which are going out of scope frequently.
@@ -64,7 +64,7 @@ import kotlinx.serialization.Serializable
 @Serializable @SerialName("$FLEKS_COMPONENT$")
 class $FLEKS_COMPONENT$ private constructor(
     var answer: Int = 42
-) : PoolableComponent<$FLEKS_COMPONENT$>() {
+) : Pooled<$FLEKS_COMPONENT$>() {
     override fun type() = $FLEKS_COMPONENT$Component
 
     companion object {
