@@ -64,7 +64,7 @@ import kotlinx.serialization.Serializable
 @Serializable @SerialName("$FLEKS_COMPONENT$")
 class $FLEKS_COMPONENT$ private constructor(
     var answer: Int = 42
-) : Pooled<$FLEKS_COMPONENT$>() {
+) : Poolable<$FLEKS_COMPONENT$>() {
     override fun type() = $FLEKS_COMPONENT$Component
 
     companion object {
