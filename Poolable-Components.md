@@ -76,7 +76,7 @@ For saving some time to write `Component` classes and also to make that process 
 
 ```kotlin
 import com.github.quillraven.fleks.*
-import korlibs.korge.fleks.utils.componentPool.*
+import korlibs.korge.fleks.utils.*
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
