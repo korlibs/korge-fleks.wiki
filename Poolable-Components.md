@@ -1,4 +1,4 @@
-KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem. Thus, KorGE-Fleks Components are derived from `Poolable<T>`.
+KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem (rewind/forward and load save-game). Thus, KorGE-Fleks Components are derived from `Poolable<T>`.
 
 ## Properties in Components
 
@@ -28,6 +28,27 @@ Poolable Components can override the following functions:
 In most cases at least the `cleanupComponent` function has to be implemented in order to reset all property values to initial state for reusing the component after it was put back into the component pool.
 
 `initPrefabs` and `cleanupPrefabs` are ment to initialize and cleanup external prefabs which a component/entity needs. Therefore these functions are called when components get added and removed to entities. But also they are called when rewinding or forwarding the game state after restoring a snapshot.
+
+The functions are called in this order:
+
+### On Component Added
+
+- `initComponent`
+- `initPrefabs`
+
+### On Component Removed
+
+- `cleanupPrefabs`
+- `cleanupComponent`
+
+### On Rewind/Forward Snapshot
+
+- `cleanupPrefabs`
+- `initPrefabs`
+
+### On Load a Save-Game (deserialization)
+
+- `initPrefabs`
 
 ## Data objects for poolable Components 
 
@@ -62,8 +83,8 @@ import kotlinx.serialization.Serializable
 /**
  * This component is used to ...
  *
- * Author's hint: When adding new properties to the component, make sure to initialize them in the
- *                [reset] function and copy them in the [clone] function.
+ * Author's hint: When adding new properties to the component, make sure to reset them in the
+ *                [cleanupComponent] function and initialize them in the [clone] function.
  */
 @Serializable @SerialName("$FLEKS_COMPONENT$")
 class $FLEKS_COMPONENT$ private constructor(
