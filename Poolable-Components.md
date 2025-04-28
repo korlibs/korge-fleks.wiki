@@ -66,12 +66,16 @@ There are some rules that needs to be followed when writing or extending Compone
 
 By following these rules all components will be easily serializable and poolable in KorGE-Fleks.
 
-## Live Template for Poolable Component
+## Live Template
+
+Here are live templates for Intellij for two use cases. First when creating a new component and second when creating a data class for usage in components.
+
+### Poolable Component
 
 For saving some time to write `Component` classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
 
 - Abbreviation: `flekscomponent`
-- Description: `creates a new Component data class for a Korge-fleks game`
+- Description: `creates a new Component class for a Korge-fleks game`
 - Template text:
 
 ```kotlin
@@ -124,3 +128,50 @@ class $FLEKS_COMPONENT$ private constructor(
 ```
 
 Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally press the `Apply` button to save the changes.
+
+### Poolable Data
+
+- Abbreviation: `fleksdata`
+- Description: `creates a new class for usage in components`
+- Template text:
+
+```kotlin
+import com.github.quillraven.fleks.*
+import korlibs.korge.fleks.utils.*
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/**
+ * ...
+ */
+@Serializable @SerialName("$FLEKS_DATA$")
+class $FLEKS_DATA$ private constructor(
+    var answer: Int = 42
+) : Poolable<$FLEKS_DATA$>() {
+    override fun type() = $FLEKS_DATA$Data
+
+    companion object {
+        val $FLEKS_DATA$Data= componentTypeOf<$FLEKS_DATA$>()
+
+        // Use this function to create a new instance as val inside a component
+        fun value(): Point = $FLEKS_DATA$()
+
+        fun InjectableConfiguration.add$FLEKS_DATA$DataPool(preAllocate: Int = 0) {
+            addPool($FLEKS_DATA$Data, preAllocate) { $FLEKS_DATA$() }
+        }
+    }
+
+    override fun World.clone(): $FLEKS_DATA$ =
+        getPoolable($FLEKS_DATA$Data).apply {
+            answer = this@$FLEKS_DATA$.answer
+        }
+
+    fun cleanup() {
+        answer = 42
+    }
+
+    fun init(from: $FLEKS_DATA$) {
+        answer = from.answer
+    }
+}
+```
