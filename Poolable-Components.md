@@ -4,7 +4,7 @@ KorGE-Fleks is using a slightly expanded version of Fleks Components. Components
 
 All provided components in KorGe-Fleks contain only basic property types like:
 
-- PoolableString
+- String
 - Number (Int, Float, Double)
 - Enum class (like Easing from KorGE)
 - Entity (Int value class)
@@ -14,30 +14,22 @@ For simplicity all properties are independent of any KorGE-specific complex clas
 
 Also basic types from KorGE were taken over like the Easing enum class for the TweenAnimationSystem.
 
+## Component Life Cycle functions
+
+
 ## Data objects for poolable Components 
 
-### PoolableString
-Strings are saved in a StringPool and only references are used in components to avoid GC on the same strings which are going out of scope frequently.
+Own data classes which are used in poolable components need to implement `Poolable<T>` interface, too.
 
-How to create a PoolableString:
-
-- Use extention `"...".toPoolableString()` on a String to create a new PoolableString conveniently.
-- Create PoolableString by calling `StringPool("...")` with the String as argument.
-
-### PoolableData
-
-Own data classes which are used in PoolableComponents need to implement `PoolableData<T>` interface.
-
-Make sure to call `clone` and `free` functions in the clone and reset functions of your components.
+Make sure to call `clone` and `free` functions in the _clone_ and _cleanupComponent_ functions of your components.
 
 ## Rules
 
 There are some rules that needs to be followed when writing or extending Components for KorGE-Fleks:
 - Add only primitive types and mutable collections of primitive types
-- Add primitive types as `var`, so they can be reset by the Component Pools
-- Add only _mutable_ types of collections and as `val`, they will be cleared and reused by the Component Pools
-- Own data classes which are used as properties needs to implement PoolableData interface
-- Do not use Strings. Instead use PoolableString objects.
+- Add primitive types as `var`, so they can be reset by the _cleanupComponent_ function before being freed
+- Add only _mutable_ types of collections and as `val`, they should be cleared in _cleanupComponent_ function
+- Own data classes which are used as properties needs to implement `Poolable` interface
 
 By following these rules all components will be easily serializable and poolable in KorGE-Fleks.
 
@@ -83,8 +75,17 @@ class $FLEKS_COMPONENT$ private constructor(
             answer = this@$FLEKS_COMPONENT$.answer
         }
 
-    override fun reset() {
+    override fun World.initComponent(entity: Entity) {
+    }
+
+    override fun World.cleanupComponent(entity: Entity) {
         answer = 42
+    }
+
+    override fun World.initPrefabs(entity: Entity) {
+    }
+
+    override fun World.cleanupPrefabs(entity: Entity) {
     }
 }
 ```
