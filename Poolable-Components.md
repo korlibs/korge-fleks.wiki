@@ -16,6 +16,21 @@ Also basic types from KorGE were taken over like the Easing enum class for the T
 
 ## Component Life Cycle functions
 
+Poolable Components can override the following functions:
+
+- initComponent
+- cleanupComponent
+- initPrefabs
+- cleanupPrefabs
+
+The `cleanupComponent` function has to be implemented in most cases in order to reset property values to initial state. This function is called before the component is freed and put back into its component pool.
+
+`initComponent` and `cleanupComponent` functions are called when the component was added or removed from an entity. This is transparent when the rewind/forward snapshot feature is used. Snapshots are deserialized and contain already initialized components. Thus, both functions are not invoked when rewinding or forwarding the game state.
+
+`initPrefabs` and `cleanupPrefabs` are ment to initialize and cleanup external prefabs which a component/entity needs. Therefore these functions are called when components get added and removed to entities. But also they are called when rewinding or forwarding the game state after restoring a snapshot.
+
+Check: What is called after deserializing a save game?
+
 
 ## Data objects for poolable Components 
 
