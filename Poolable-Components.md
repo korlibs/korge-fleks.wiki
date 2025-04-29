@@ -141,6 +141,7 @@ import korlibs.korge.fleks.utils.*
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+
 /**
  * ...
  */
@@ -154,7 +155,7 @@ class $FLEKS_DATA$ private constructor(
         val $FLEKS_DATA$Data= componentTypeOf<$FLEKS_DATA$>()
 
         // Use this function to create a new instance as val inside a component
-        fun value(): Point = $FLEKS_DATA$()
+        fun value(): $FLEKS_DATA$ = $FLEKS_DATA$()
 
         fun InjectableConfiguration.add$FLEKS_DATA$DataPool(preAllocate: Int = 0) {
             addPool($FLEKS_DATA$Data, preAllocate) { $FLEKS_DATA$() }
