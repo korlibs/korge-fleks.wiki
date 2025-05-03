@@ -56,17 +56,17 @@ There are some rules that needs to be followed when writing or extending Compone
 - Add only primitive types and mutable collections of primitive types
 - Add primitive types as `var`, so they can be reset by the _cleanupComponent_ function before being freed
 - Add only _mutable_ types of collections and as `val`, they should be cleared in _cleanupComponent_ function
-- Own data classes (see Data Objects below) which are used as properties needs to implement `Poolable<T>` interface, too
+- Own data classes (see Poolable Data below) which are used as properties needs to implement `Poolable<T>` interface, too
 
 By following these rules all components will be easily serializable and poolable in KorGE-Fleks.
 
-## Data objects for poolable Components 
+## Poolable Data
 
-Own data classes which are used in poolable components need to implement `Poolable<T>` interface, too.
+Poolable (data) classes are not directly used as components but as properties of components.
+For a consistent way of setting up Pools for poolable (data) classes they are also derived from `Poolable<T>` interface.0
 
-Make sure to call `clone` and `free` functions in the _clone_ and _cleanupComponent_ functions of your components.
-
-Poolable data classes should implement `init` and `cleanup` functions which can be called in `initComponent` and `cleanupComponent` of the component where the data object is used.
+Make sure to call `init(from)` function from PoolableData in the _clone_ function of your components.
+Call either `cleanup` or `free` functions in the `cleanupComponent` of the components. The `cleanup` function should be used when the data class is added as value property of a component. The `free` function has to be used to return a data object to the pool when the component is going to be recycled (put back into its pool, too). Those data objects which needs to be freed are mostly used in lists or maps of components.
 
 ## Live Template
 
