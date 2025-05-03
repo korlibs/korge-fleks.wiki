@@ -2,12 +2,12 @@ KorGE-Fleks is using a slightly expanded version of Fleks Components. Components
 
 ## Properties in Components
 
-All provided components in KorGe-Fleks contain only basic property types like:
+All provided components in KorGE-Fleks contain only basic property types like:
 
 - String
 - Number (Int, Float, Double)
 - Enum class (like Easing from KorGE)
-- Entity (Int value class)
+- Entity (static data class)
 - Collections of above types in MutableLists and MutableMaps are also supported
 
 For simplicity all properties are independent of any KorGE-specific complex classes. Components do not contain any KorGE-related complex objects like `Views`, `Image`, `Camera`, etc.
@@ -50,21 +50,23 @@ The functions are called in this order:
 
 - `initPrefabs`
 
-## Data objects for poolable Components 
-
-Own data classes which are used in poolable components need to implement `Poolable<T>` interface, too.
-
-Make sure to call `clone` and `free` functions in the _clone_ and _cleanupComponent_ functions of your components.
-
 ## Rules
 
 There are some rules that needs to be followed when writing or extending Components for KorGE-Fleks:
 - Add only primitive types and mutable collections of primitive types
 - Add primitive types as `var`, so they can be reset by the _cleanupComponent_ function before being freed
 - Add only _mutable_ types of collections and as `val`, they should be cleared in _cleanupComponent_ function
-- Own data classes which are used as properties needs to implement `Poolable` interface
+- Own data classes (see Data Objects below) which are used as properties needs to implement `Poolable<T>` interface, too
 
 By following these rules all components will be easily serializable and poolable in KorGE-Fleks.
+
+## Data objects for poolable Components 
+
+Own data classes which are used in poolable components need to implement `Poolable<T>` interface, too.
+
+Make sure to call `clone` and `free` functions in the _clone_ and _cleanupComponent_ functions of your components.
+
+Poolable data classes should implement `init` and `cleanup` functions which can be called in `initComponent` and `cleanupComponent` of the component where the data object is used.
 
 ## Live Template
 
@@ -167,12 +169,12 @@ class $FLEKS_DATA$ private constructor(
             answer = this@$FLEKS_DATA$.answer
         }
 
-    fun cleanup() {
-        answer = 42
-    }
-
     fun init(from: $FLEKS_DATA$) {
         answer = from.answer
+    }
+
+    fun cleanup() {
+        answer = 42
     }
 }
 ```
