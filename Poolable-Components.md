@@ -165,9 +165,7 @@ class $FLEKS_DATA$ private constructor(
     }
 
     override fun World.clone(): $FLEKS_DATA$ =
-        getPoolable($FLEKS_DATA$Data).apply {
-            answer = this@$FLEKS_DATA$.answer
-        }
+        getPoolable($FLEKS_DATA$Data).apply { init(from = this@$FLEKS_DATA$ ) }
 
     fun init(from: $FLEKS_DATA$) {
         answer = from.answer
