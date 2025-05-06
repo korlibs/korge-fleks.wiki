@@ -101,7 +101,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable @SerialName("$FLEKS_COMPONENT$")
 class $FLEKS_COMPONENT$ private constructor(
-var answer: Int = 42
+    var answer: Int = 42
 ) : Poolable<$FLEKS_COMPONENT$>() {
     override fun type() = $FLEKS_COMPONENT$Component
 
