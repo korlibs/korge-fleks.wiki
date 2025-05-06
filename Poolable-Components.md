@@ -1,4 +1,4 @@
-KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem (rewind/forward and load save-game). Thus, KorGE-Fleks Components are derived from `Poolable<T>`.
+KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem (rewind/forward snapshot and save-game (de-)serialization). Thus, KorGE-Fleks Components are derived from `Poolable<T>`.
 
 ## Properties in Components
 
@@ -23,11 +23,13 @@ Poolable Components can override the following functions:
 - initPrefabs
 - cleanupPrefabs
 
-`initComponent` and `cleanupComponent` functions are called when the component was added or removed from an entity. This is transparent when the rewind/forward snapshot feature is used. Snapshots are deserialized and contain already initialized components. Thus, both functions are not invoked when rewinding or forwarding the game state.
+`initComponent` and `cleanupComponent` functions are called when the component was added or removed from an entity. This is transparent when the rewind/forward snapshot feature is used. Snapshots are full copies of a world configuration and contain already initialized components. Thus, both functions are not invoked when rewinding or forwarding the game state. I.e. when snapshots are loaded into a fleks world.
 
 In most cases at least the `cleanupComponent` function has to be implemented in order to reset all property values to initial state for reusing the component after it was put back into the component pool.
 
 `initPrefabs` and `cleanupPrefabs` are ment to initialize and cleanup external prefabs which a component/entity needs. Therefore these functions are called when components get added and removed to entities. But also they are called when rewinding or forwarding the game state after restoring a snapshot.
+
+All four functions will be automatically called by KorGe-Fleks as part of component life cycle.
 
 The functions are called in this order:
 
@@ -50,11 +52,16 @@ The functions are called in this order:
 
 - `initPrefabs`
 
+### Additional init and cleanup functions
+
+Two additional functions `init(from)` and `cleanup` needs to be used when a component class is not used as Fleks component. Thus, both functions are not called as part of component life cycle.
+They are ment to manually initialize and cleanup a "component" object which is set as a property of another component. This is called _Poolable Data_ below.
+
 ## Rules
 
 There are some rules that needs to be followed when writing or extending Components for KorGE-Fleks:
 - Add only primitive types and mutable collections of primitive types
-- Add primitive types as `var`, so they can be reset by the _cleanupComponent_ function before being freed
+- Add primitive types as `var`, so they can be reset by the _cleanupComponent_ function before being reused through the pooling mechanism
 - Add only _mutable_ types of collections and as `val`, they should be cleared in _cleanupComponent_ function
 - Own data classes (see Poolable Data below) which are used as properties needs to implement `Poolable<T>` interface, too
 
@@ -63,9 +70,9 @@ By following these rules all components will be easily serializable and poolable
 ## Poolable Data
 
 Poolable (data) classes are not directly used as components but as properties of components.
-For a consistent way of setting up Pools for poolable (data) classes they are also derived from `Poolable<T>` interface.0
+For a consistent way of setting up Pools for poolable (data) classes they are also derived from `Poolable<T>` interface.
 
-Make sure to call `init(from)` function from PoolableData in the _clone_ function of your components.
+Make sure to call `init(from)` function from Poolable Data in the _clone_ function of your components.
 Call either `cleanup` or `free` functions in the `cleanupComponent` of the components. The `cleanup` function should be used when the data class is added as value property of a component. The `free` function has to be used to return a data object to the pool when the component is going to be recycled (put back into its pool, too). Those data objects which needs to be freed are mostly used in lists or maps of components.
 
 ## Live Template
