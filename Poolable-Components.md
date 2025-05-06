@@ -93,6 +93,7 @@ import korlibs.korge.fleks.utils.*
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+
 /**
  * This component is used to ...
  *
@@ -122,7 +123,7 @@ class $FLEKS_COMPONENT$ private constructor(
         }
     }
 
-    // Create a new instance of the component from the pool
+    // Clone a new instance of the component from the pool
     override fun World.clone(): $FLEKS_COMPONENT$ =
     getPoolable($FLEKS_COMPONENT$Component).apply { init(from = this@$FLEKS_COMPONENT$ ) }
 
