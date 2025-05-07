@@ -1,6 +1,7 @@
 # Drawable Sprite objects
 
 Needed components so that game objects get visible in the level:
+- SpriteComponent
 - PositionComponent
 - LayerComponent
 - RgbaComponent
