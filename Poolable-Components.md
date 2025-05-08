@@ -109,11 +109,11 @@ class $FLEKS_COMPONENT$ private constructor(
     companion object {
         val $FLEKS_COMPONENT$Component = componentTypeOf<$FLEKS_COMPONENT$>()
 
-        // Use this function to create a new instance as val inside another component
+        // Use this function to create a new instance of component data as val inside another component
         fun static$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
             $FLEKS_COMPONENT$().apply(config)
 
-        // Use this function to get a new instance from the pool
+        // Use this function to get a new instance of a component from the pool and add it to an entity
         fun World.$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
         getPoolable($FLEKS_COMPONENT$Component).apply(config)
 
@@ -127,12 +127,14 @@ class $FLEKS_COMPONENT$ private constructor(
     override fun World.clone(): $FLEKS_COMPONENT$ =
     getPoolable($FLEKS_COMPONENT$Component).apply { init(from = this@$FLEKS_COMPONENT$ ) }
 
-    // Init an existing component instance with data from another component
+    // Init an existing component data instance with data from another component
+    // This is used for component instances when they are part (val property) of another component
     fun init(from: $FLEKS_COMPONENT$) {
         answer = from.answer
     }
 
-    // Cleanup the component instance manually
+    // Cleanup the component data instance manually
+    // This is used for component instances when they are part (val property) of another component
     fun cleanup() {
         answer = 42
     }
@@ -141,7 +143,7 @@ class $FLEKS_COMPONENT$ private constructor(
     override fun World.initComponent(entity: Entity) {
     }
 
-    // Cleanup the component automatically when it is removed from an entity
+    // Cleanup/Reset the component automatically when it is removed from an entity
     override fun World.cleanupComponent(entity: Entity) {
         cleanup()
     }
@@ -157,49 +159,3 @@ class $FLEKS_COMPONENT$ private constructor(
 ```
 
 Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally press the `Apply` button to save the changes.
-
-### Poolable Data
-
-- Abbreviation: `fleksdata`
-- Description: `creates a new class for usage in components`
-- Template text:
-
-```kotlin
-import com.github.quillraven.fleks.*
-import korlibs.korge.fleks.utils.*
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-
-
-/**
- * ...
- */
-@Serializable @SerialName("$FLEKS_DATA$")
-class $FLEKS_DATA$ private constructor(
-    var answer: Int = 42
-) : Poolable<$FLEKS_DATA$>() {
-    override fun type() = $FLEKS_DATA$Data
-
-    companion object {
-        val $FLEKS_DATA$Data= componentTypeOf<$FLEKS_DATA$>()
-
-        // Use this function to create a new instance as val inside a component
-        fun value(): $FLEKS_DATA$ = $FLEKS_DATA$()
-
-        fun InjectableConfiguration.add$FLEKS_DATA$DataPool(preAllocate: Int = 0) {
-            addPool($FLEKS_DATA$Data, preAllocate) { $FLEKS_DATA$() }
-        }
-    }
-
-    override fun World.clone(): $FLEKS_DATA$ =
-        getPoolable($FLEKS_DATA$Data).apply { init(from = this@$FLEKS_DATA$ ) }
-
-    fun init(from: $FLEKS_DATA$) {
-        answer = from.answer
-    }
-
-    fun cleanup() {
-        answer = 42
-    }
-}
-```
