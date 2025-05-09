@@ -143,7 +143,7 @@ class $FLEKS_COMPONENT$ private constructor(
     override fun World.initComponent(entity: Entity) {
     }
 
-    // Cleanup/Reset the component automatically when it is removed from an entity
+    // Cleanup/Reset the component automatically when it is removed from an entity (component will be returned to the pool eventually)
     override fun World.cleanupComponent(entity: Entity) {
         cleanup()
     }
