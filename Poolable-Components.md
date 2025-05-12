@@ -123,7 +123,7 @@ class $FLEKS_COMPONENT$ private constructor(
 
         // Use this function to get a new instance of a component from the pool and add it to an entity
         fun World.$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
-        getPoolable($FLEKS_COMPONENT$Component).apply(config)
+            getPoolable($FLEKS_COMPONENT$Component).apply(config)
 
         // Call this function in the fleks world configuration to create the component pool
         fun InjectableConfiguration.add$FLEKS_COMPONENT$ComponentPool(preAllocate: Int = 0) {
