@@ -106,13 +106,13 @@ class $FLEKS_COMPONENT$ private constructor(
 ) : Poolable<$FLEKS_COMPONENT$>() {
     // Init an existing component data instance with data from another component
     // This is used for component instances when they are part (val property) of another component
-    fun init(from: $FLEKS_COMPONENT$) {
+    fun World.init(from: $FLEKS_COMPONENT$) {
         answer = from.answer
     }
 
     // Cleanup the component data instance manually
     // This is used for component instances when they are part (val property) of another component
-    fun cleanup() {
+    fun World.cleanup() {
         answer = 42
     }
 
