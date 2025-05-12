@@ -137,7 +137,7 @@ class $FLEKS_COMPONENT$ private constructor(
 
     // Clone a new instance of the component from the pool
     override fun World.clone(): $FLEKS_COMPONENT$ =
-    getPoolable($FLEKS_COMPONENT$Component).apply { init(from = this@$FLEKS_COMPONENT$ ) }
+        getPoolable($FLEKS_COMPONENT$Component).apply { init(from = this@$FLEKS_COMPONENT$ ) }
 
     // Initialize the component automatically when it is added to an entity
     override fun World.initComponent(entity: Entity) {
