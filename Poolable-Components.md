@@ -77,14 +77,10 @@ Call either `cleanup` or `free` functions in the `cleanupComponent` of the compo
 
 ## Live Template
 
-Here are live templates for Intellij for two use cases. First when creating a new component and second when creating a data class for usage in components.
-
-### Poolable Component
-
 For saving some time to write `Component` classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
 
 - Abbreviation: `flekscomponent`
-- Description: `creates a new Component class for a Korge-fleks game`
+- Description: `Creates a new Component class for an entity in Korge-fleks`
 - Template text:
 
 ```kotlin
