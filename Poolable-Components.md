@@ -104,6 +104,18 @@ import kotlinx.serialization.Serializable
 class $FLEKS_COMPONENT$ private constructor(
     var answer: Int = 42
 ) : Poolable<$FLEKS_COMPONENT$>() {
+    // Init an existing component data instance with data from another component
+    // This is used for component instances when they are part (val property) of another component
+    fun init(from: $FLEKS_COMPONENT$) {
+        answer = from.answer
+    }
+
+    // Cleanup the component data instance manually
+    // This is used for component instances when they are part (val property) of another component
+    fun cleanup() {
+        answer = 42
+    }
+
     override fun type() = $FLEKS_COMPONENT$Component
 
     companion object {
@@ -126,18 +138,6 @@ class $FLEKS_COMPONENT$ private constructor(
     // Clone a new instance of the component from the pool
     override fun World.clone(): $FLEKS_COMPONENT$ =
     getPoolable($FLEKS_COMPONENT$Component).apply { init(from = this@$FLEKS_COMPONENT$ ) }
-
-    // Init an existing component data instance with data from another component
-    // This is used for component instances when they are part (val property) of another component
-    fun init(from: $FLEKS_COMPONENT$) {
-        answer = from.answer
-    }
-
-    // Cleanup the component data instance manually
-    // This is used for component instances when they are part (val property) of another component
-    fun cleanup() {
-        answer = 42
-    }
 
     // Initialize the component automatically when it is added to an entity
     override fun World.initComponent(entity: Entity) {
