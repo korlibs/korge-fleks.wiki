@@ -34,7 +34,7 @@ Abbreviation: flekstween
 Description: Creates a new Tween Component class for the TweenSequenceSystem in Korge-fleks
 Template text:
 
-```
+``` kotlin
 import com.github.quillraven.fleks.*
 import korlibs.korge.fleks.components.TweenSequence.TweenBase
 import korlibs.korge.fleks.utils.*
@@ -52,8 +52,7 @@ class $DATA$ private constructor(
     override var duration: Float? = null,
     @Serializable(with = EasingAsString::class) override var easing: Easing? = null  // not used
 ) : TweenBase {
-    // Init an existing component data instance with data from another component
-    // This is used for component instances when they are part (val property) of another component
+    // Init an existing tween data instance with data from another tween
     fun init(from: $DATA$) {
         value = ...
         entity = from.entity
@@ -64,8 +63,7 @@ class $DATA$ private constructor(
         // easing = Easing.ALL[easing::class.toString().substringAfter('$')]
     }
 
-    // Cleanup the component data instance manually
-    // This is used for component instances when they are part (val property) of another component
+    // Cleanup the tween data instance manually
     override fun free() {
         value = ...
         entity = Entity.NONE
@@ -77,11 +75,11 @@ class $DATA$ private constructor(
     }
 
     companion object {
-        // Use this function to create a new instance of component data as val inside another component
+        // Use this function to create a new instance of tween data as val inside a component (TODO: check if needed)
         fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
             $DATA$().apply(config)
 
-        // Use this function to get a new instance of a component from the pool and add it to an entity
+        // Use this function to get a new instance of a tween from the pool and add it to a TweenSequence component
         fun $DATA$(config: $DATA$.() -> Unit ): $DATA$ =
             pool.alloc().apply(config)
 
