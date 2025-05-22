@@ -47,14 +47,14 @@ import kotlinx.serialization.Serializable
 class $DATA$ private constructor(
     var value: ...
 
-    override var entity: Entity = Entity.NONE,    // not used
+    override var entity: Entity = Entity.NONE,
     override var delay: Float? = null,
     override var duration: Float? = null,
-    @Serializable(with = EasingAsString::class) override var easing: Easing? = null  // not used
+    @Serializable(with = EasingAsString::class) override var easing: Easing? = null
 ) : TweenBase {
     // Init an existing tween data instance with data from another tween
     fun init(from: $DATA$) {
-        value = ...
+        value = from.value
         entity = from.entity
         delay = from.delay
         duration = from.duration
@@ -65,7 +65,7 @@ class $DATA$ private constructor(
 
     // Cleanup the tween data instance manually
     override fun free() {
-        value = ...
+        value = null
         entity = Entity.NONE
         delay = null
         duration = null
