@@ -26,9 +26,11 @@ Tween data classes needs to implement the `TweenBase` interface.
 
 tbd
 
-### Live Template
+## Live Template
 
-For saving some time to write Tween Component classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij Settings -> Live Templates. In the list choose Kotlin and press the + button at the top of the list box. Fill in below mentioned fields:
+For saving some time to write Tween classes (derived from TweenBase and TweenListBase) and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij Settings -> Live Templates. In the list choose Kotlin and press the + button at the top of the list box. Fill in below mentioned fields:
+
+### TweenBase
 
 Abbreviation: flekstweenbase
 Description: Creates a new Tween Component class for the TweenSequenceSystem in Korge-fleks
@@ -84,3 +86,5 @@ class $DATA$ private constructor(
     }
 }
 ```
+
+### TweenListBase
