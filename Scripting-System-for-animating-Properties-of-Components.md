@@ -30,13 +30,12 @@ tbd
 
 For saving some time to write Tween Component classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij Settings -> Live Templates. In the list choose Kotlin and press the + button at the top of the list box. Fill in below mentioned fields:
 
-Abbreviation: flekstween
+Abbreviation: flekstweenbase
 Description: Creates a new Tween Component class for the TweenSequenceSystem in Korge-fleks
 Template text:
 
 ``` kotlin
 import com.github.quillraven.fleks.*
-import korlibs.korge.fleks.components.TweenSequence.TweenBase
 import korlibs.korge.fleks.utils.*
 import korlibs.math.interpolation.*
 import kotlinx.serialization.SerialName
@@ -47,7 +46,7 @@ import kotlinx.serialization.Serializable
 class $DATA$ private constructor(
     var value: ...
 
-    override var entity: Entity = Entity.NONE,
+    override var target: Entity = Entity.NONE,
     override var delay: Float? = null,
     override var duration: Float? = null,
     @Serializable(with = EasingAsString::class) override var easing: Easing? = null
@@ -55,7 +54,7 @@ class $DATA$ private constructor(
     // Init an existing tween data instance with data from another tween
     fun init(from: $DATA$) {
         value = from.value
-        entity = from.entity
+        target = from.target
         delay = from.delay
         duration = from.duration
         easing = from.easing
@@ -66,7 +65,7 @@ class $DATA$ private constructor(
     // Cleanup the tween data instance manually
     override fun free() {
         value = null
-        entity = Entity.NONE
+        target = Entity.NONE
         delay = null
         duration = null
         easing = null
@@ -75,13 +74,10 @@ class $DATA$ private constructor(
     }
 
     companion object {
-        // Use this function to create a new instance of tween data as val inside a component (TODO: check if needed)
-        fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
-            $DATA$().apply(config)
-
-        // Use this function to get a new instance of a tween from the pool and add it to a TweenSequence component
-        fun $DATA$(config: $DATA$.() -> Unit ): $DATA$ =
-            pool.alloc().apply(config)
+        // Use this function to get a new instance of a tween from the pool and add it to the tweens list of a component or sub-list
+        fun TweenListBase.<lowercase>$DATA$(config: $DATA$.() -> Unit) {
+            tweens.add(pool.alloc().apply(config))
+        }
 
         private val pool = Pool(preallocate = 0) { $DATA$() }
     }
