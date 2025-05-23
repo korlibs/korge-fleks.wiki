@@ -75,7 +75,7 @@ class $DATA$ private constructor(
 
     companion object {
         // Use this function to get a new instance of a tween from the pool and add it to the tweens list of a component or sub-list
-        fun TweenListBase.<lowercase>$DATA$(config: $DATA$.() -> Unit) {
+        fun TweenListBase.decapitalize($DATA$)(config: $DATA$.() -> Unit) {
             tweens.add(pool.alloc().apply(config))
         }
 
