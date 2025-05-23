@@ -32,6 +32,7 @@ For saving some time to write Tween Component classes and also to make that proc
 
 Abbreviation: flekstweenbase
 Description: Creates a new Tween Component class for the TweenSequenceSystem in Korge-fleks
+Edit Variables...: Create new variable "LOWER_DATA" with Expression "decapitalize(DATA)"
 Template text:
 
 ``` kotlin
@@ -75,7 +76,7 @@ class $DATA$ private constructor(
 
     companion object {
         // Use this function to get a new instance of a tween from the pool and add it to the tweens list of a component or sub-list
-        fun TweenListBase.decapitalize($DATA$)(config: $DATA$.() -> Unit) {
+        fun TweenListBase.$LOWER_DATA$(config: $DATA$.() -> Unit) {
             tweens.add(pool.alloc().apply(config))
         }
 
