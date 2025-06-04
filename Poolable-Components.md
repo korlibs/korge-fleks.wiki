@@ -191,7 +191,7 @@ class $DATA$ private constructor(
         value = 0
     }
 
-    override fun clone(): $DATA$ = pool.alloc().apply { init(from = this@$DATA$) }
+    override fun clone(): $DATA$ = $LOWER_DATA$ { init(from = this@$DATA$ ) }
 
     // Cleanup the tween data instance manually
     override fun free() {
