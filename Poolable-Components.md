@@ -130,7 +130,7 @@ var answer: Int = 42
     }
 
     // Clone a new instance of the component from the pool
-    override fun clone(): $FLEKS_COMPONENT$ = $LOWER_FLEKS_COMPONENT$ { init(from = this@$FLEKS_COMPONENT$ ) }
+    override fun clone(): $FLEKS_COMPONENT$ = $LOWER_FLEKS_COMPONENT$Component { init(from = this@$FLEKS_COMPONENT$ ) }
 
     // Initialize the component automatically when it is added to an entity
     override fun World.initComponent(entity: Entity) {
