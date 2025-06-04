@@ -81,6 +81,7 @@ For saving some time to write `Component` classes and also to make that process 
 
 - Abbreviation: `flekscomponent`
 - Description: `Creates a new Component class for an entity in Korge-fleks`
+- Edit Variables...: Create new variable "LOWER_FLEKS_COMPONENT" with Expression "decapitalize(FLEKS_COMPONENT)"
 - Template text:
 
 ```kotlin
@@ -97,18 +98,18 @@ import kotlinx.serialization.Serializable
  *                [cleanupComponent] function and initialize them in the [clone] function.
  */
 @Serializable @SerialName("$FLEKS_COMPONENT$")
-class $FLEKS_COMPONENT$ private constructor(
-    var answer: Int = 42
-) : Poolable<$FLEKS_COMPONENT$>() {
+    class $FLEKS_COMPONENT$ private constructor(
+var answer: Int = 42
+) : PoolableComponent<$FLEKS_COMPONENT$>() {
     // Init an existing component data instance with data from another component
     // This is used for component instances when they are part (val property) of another component
-    fun World.init(from: $FLEKS_COMPONENT$) {
+    fun init(from: $FLEKS_COMPONENT$) {
         answer = from.answer
     }
 
     // Cleanup the component data instance manually
     // This is used for component instances when they are part (val property) of another component
-    fun World.cleanup() {
+    fun cleanup() {
         answer = 42
     }
 
@@ -119,21 +120,17 @@ class $FLEKS_COMPONENT$ private constructor(
 
         // Use this function to create a new instance of component data as val inside another component
         fun static$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
-            $FLEKS_COMPONENT$().apply(config)
+        $FLEKS_COMPONENT$Component().apply(config)
 
         // Use this function to get a new instance of a component from the pool and add it to an entity
-        fun World.$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
-            getPoolable($FLEKS_COMPONENT$Component).apply(config)
+        fun $LOWER_FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
+        pool.alloc().apply(config)
 
-        // Call this function in the fleks world configuration to create the component pool
-        fun InjectableConfiguration.add$FLEKS_COMPONENT$ComponentPool(preAllocate: Int = 0) {
-            addPool($FLEKS_COMPONENT$Component, preAllocate) { $FLEKS_COMPONENT$() }
-        }
+        private val pool = Pool(AppConfig.POOL_PREALLOCATE) { Position() }
     }
 
     // Clone a new instance of the component from the pool
-    override fun World.clone(): $FLEKS_COMPONENT$ =
-        getPoolable($FLEKS_COMPONENT$Component).apply { init(from = this@$FLEKS_COMPONENT$ ) }
+    override fun clone(): $FLEKS_COMPONENT$ = $LOWER_FLEKS_COMPONENT$ { init(from = this@$FLEKS_COMPONENT$ ) }
 
     // Initialize the component automatically when it is added to an entity
     override fun World.initComponent(entity: Entity) {
@@ -150,6 +147,12 @@ class $FLEKS_COMPONENT$ private constructor(
 
     // Cleanup/Reset an external prefab when the component is removed from an entity
     override fun World.cleanupPrefabs(entity: Entity) {
+    }
+
+    // Free the component and return it to the pool - this is called directly by the SnapshotSerializerSystem
+    override fun free() {
+        cleanup()
+        pool.free(this)
     }
 }
 ```
