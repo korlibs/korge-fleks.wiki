@@ -79,9 +79,11 @@ Call either `cleanup` or `free` functions in the `cleanupComponent` of the compo
 
 For saving some time to write `Component` classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
 
+### PoolableComponent
+
 - Abbreviation: `flekscomponent`
 - Description: `Creates a new Component class for an entity in Korge-fleks`
-- Edit Variables...: Create new variable "LOWER_FLEKS_COMPONENT" with Expression "decapitalize(FLEKS_COMPONENT)"
+- Edit Variables...: Adjust newly created variable "LOWER_FLEKS_COMPONENT" with Expression "decapitalize(FLEKS_COMPONENT)"
 - Template text:
 
 ```kotlin
@@ -120,11 +122,11 @@ class $FLEKS_COMPONENT$ private constructor(
 
         // Use this function to create a new instance of component data as val inside another component
         fun static$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
-        $FLEKS_COMPONENT$().apply(config)
+            $FLEKS_COMPONENT$().apply(config)
 
         // Use this function to get a new instance of a component from the pool and add it to an entity
         fun $LOWER_FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
-        pool.alloc().apply(config)
+            pool.alloc().apply(config)
 
         private val pool = Pool(AppConfig.POOL_PREALLOCATE) { $FLEKS_COMPONENT$() }
     }
@@ -158,3 +160,55 @@ class $FLEKS_COMPONENT$ private constructor(
 ```
 
 Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally press the `Apply` button to save the changes.
+
+### Poolable (data)
+
+- Abbreviation: `fleksdata`
+- Description: `Creates a new data class for usage in poolable components`
+- Edit Variables...: Adjust newly created variable "LOWER_DATA" with Expression "decapitalize(DATA)"
+- Template text:
+
+```kotlin
+import com.github.quillraven.fleks.*
+import korlibs.korge.fleks.utils.*
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+
+/**
+ * This class is used to ...
+ */
+@Serializable @SerialName("$DATA$")
+class $DATA$ private constructor(
+    var value: Int = 42
+) : Poolable<$DATA$> {
+    // Init an existing tween data instance with data from another tween
+    override fun init(from: $DATA$) {
+        value = from.value
+    }
+
+    override fun cleanup() {
+        value = 0
+    }
+
+    override fun clone(): $DATA$ = pool.alloc()
+
+    // Cleanup the tween data instance manually
+    override fun free() {
+        cleanup()
+        pool.free(this)
+    }
+
+    companion object {
+        // Use this function to create a new instance of data as val inside a component
+        fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
+            $DATA$().apply(config)
+
+        // Use this function to get a new instance of a component from the pool and add it to an entity
+        fun $LOWER_DATA$(config: $DATA$.() -> Unit ): $DATA$ =
+            pool.alloc().apply(config)
+
+        private val pool = Pool(AppConfig.POOL_PREALLOCATE) { $DATA$() }
+    }
+}
+```
