@@ -193,6 +193,7 @@ class $DATA$ private constructor(
         value = 0
     }
 
+    // Clone a new data instance from the pool
     override fun clone(): $DATA$ = $LOWER_DATA$ { init(from = this@$DATA$ ) }
 
     // Cleanup the tween data instance manually
