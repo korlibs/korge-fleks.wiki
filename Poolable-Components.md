@@ -95,7 +95,7 @@ import kotlinx.serialization.Serializable
  * This component is used to ...
  *
  * Author's hint: When adding new properties to the component, make sure to reset them in the
- *                [cleanupComponent] function and initialize them in the [clone] function.
+ *                [cleanup] function and initialize them in the [init] function.
  */
 @Serializable @SerialName("$FLEKS_COMPONENT$")
 class $FLEKS_COMPONENT$ private constructor(
