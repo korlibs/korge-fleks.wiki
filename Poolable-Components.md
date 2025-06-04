@@ -98,8 +98,8 @@ import kotlinx.serialization.Serializable
  *                [cleanupComponent] function and initialize them in the [clone] function.
  */
 @Serializable @SerialName("$FLEKS_COMPONENT$")
-    class $FLEKS_COMPONENT$ private constructor(
-var answer: Int = 42
+class $FLEKS_COMPONENT$ private constructor(
+    var answer: Int = 42
 ) : PoolableComponent<$FLEKS_COMPONENT$>() {
     // Init an existing component data instance with data from another component
     // This is used for component instances when they are part (val property) of another component
