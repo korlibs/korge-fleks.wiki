@@ -182,11 +182,13 @@ import kotlinx.serialization.Serializable
 class $DATA$ private constructor(
     var value: Int = 42
 ) : Poolable<$DATA$> {
-    // Init an existing tween data instance with data from another tween
+    // Init an existing data instance with data from another one
     override fun init(from: $DATA$) {
         value = from.value
     }
 
+    // Cleanup data instance manually
+    // This is used for data instances when they are part (val property) of a component
     override fun cleanup() {
         value = 0
     }
