@@ -83,7 +83,7 @@ For saving some time to write `Component` classes and also to make that process 
 
 - Abbreviation: `flekspoolable`
 - Description: `Creates a new Component class for an entity in Korge-fleks`
-- Edit Variables...: Add Expression "decapitalize(FLEKS_COMPONENT)" to variable "LOWER_FLEKS_COMPONENT"
+- Edit Variables...: Add Expression `decapitalize(FLEKS_COMPONENT)` to variable `LOWER_FLEKS_COMPONENT`
 - Template text:
 
 ```kotlin
@@ -164,7 +164,7 @@ Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally pres
 
 - Abbreviation: `fleksdata`
 - Description: `Creates a new data class for usage in poolable components`
-- Edit Variables...: Add Expression "decapitalize(DATA)" to variable "LOWER_DATA"
+- Edit Variables...: Add Expression `decapitalize(DATA)` to variable `LOWER_DATA`
 - Template text:
 
 ```kotlin
@@ -186,7 +186,7 @@ class $DATA$ private constructor(
     }
 
     // Cleanup data instance manually
-    // This is used for data instances when they are part of a component (value property)
+    // This is used for data instances when they are a value property of a component
     override fun cleanup() {
         value = 0
     }
