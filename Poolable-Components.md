@@ -1,4 +1,4 @@
-KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem (rewind/forward snapshot and save-game (de-)serialization). Thus, KorGE-Fleks Components are derived from `Poolable<T>`.
+KorGE-Fleks is using a slightly expanded version of Fleks Components. Components need to be poolable to avoid garbage collection and cloneable for the SnapshotSerializerSystem (rewind/forward snapshot and save-game (de-)serialization). Thus, KorGE-Fleks Components are derived from `PoolableComponent<T>`.
 
 ## Properties in Components
 
@@ -27,7 +27,7 @@ Poolable Components can override the following functions:
 
 In most cases at least the `cleanupComponent` function has to be implemented in order to reset all property values to initial state for reusing the component after it was put back into the component pool.
 
-`initPrefabs` and `cleanupPrefabs` are ment to initialize and cleanup external prefabs which a component/entity needs. Therefore these functions are called when components get added and removed to entities. But also they are called when rewinding or forwarding the game state after restoring a snapshot.
+`initPrefabs` and `cleanupPrefabs` are meant to initialize and cleanup external prefabs which a component/entity needs. Therefore these functions are called when components get added and removed to entities. But also they are called when rewinding or forwarding the game state after restoring a snapshot.
 
 All four functions will be automatically called by KorGe-Fleks as part of component life cycle.
 
@@ -81,9 +81,9 @@ For saving some time to write `Component` classes and also to make that process 
 
 ### PoolableComponent
 
-- Abbreviation: `flekscomponent`
+- Abbreviation: `flekspoolable`
 - Description: `Creates a new Component class for an entity in Korge-fleks`
-- Edit Variables...: Adjust newly created variable "LOWER_FLEKS_COMPONENT" with Expression "decapitalize(FLEKS_COMPONENT)"
+- Edit Variables...: Add Expression "decapitalize(FLEKS_COMPONENT)" to variable "LOWER_FLEKS_COMPONENT"
 - Template text:
 
 ```kotlin
@@ -104,13 +104,13 @@ class $FLEKS_COMPONENT$ private constructor(
     var answer: Int = 42
 ) : PoolableComponent<$FLEKS_COMPONENT$>() {
     // Init an existing component data instance with data from another component
-    // This is used for component instances when they are part (val property) of another component
+    // This is used for component instances when they are a value property of another component
     fun init(from: $FLEKS_COMPONENT$) {
         answer = from.answer
     }
 
     // Cleanup the component data instance manually
-    // This is used for component instances when they are part (val property) of another component
+    // This is used for component instances when they are a value property of another component
     fun cleanup() {
         answer = 42
     }
@@ -158,18 +158,16 @@ class $FLEKS_COMPONENT$ private constructor(
     }
 }
 ```
-
 Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally press the `Apply` button to save the changes.
 
 ### Poolable (data)
 
 - Abbreviation: `fleksdata`
 - Description: `Creates a new data class for usage in poolable components`
-- Edit Variables...: Adjust newly created variable "LOWER_DATA" with Expression "decapitalize(DATA)"
+- Edit Variables...: Add Expression "decapitalize(DATA)" to variable "LOWER_DATA"
 - Template text:
 
 ```kotlin
-import com.github.quillraven.fleks.*
 import korlibs.korge.fleks.utils.*
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -188,7 +186,7 @@ class $DATA$ private constructor(
     }
 
     // Cleanup data instance manually
-    // This is used for data instances when they are part (val property) of a component
+    // This is used for data instances when they are part of a component (value property)
     override fun cleanup() {
         value = 0
     }
@@ -203,11 +201,11 @@ class $DATA$ private constructor(
     }
 
     companion object {
-        // Use this function to create a new instance of data as val inside a component
+        // Use this function to create a new instance of data as value property inside a component
         fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
             $DATA$().apply(config)
 
-        // Use this function to get a new instance of a component from the pool and add it to an entity
+        // Use this function to get a new instance of the data object from the pool
         fun $LOWER_DATA$(config: $DATA$.() -> Unit ): $DATA$ =
             pool.alloc().apply(config)
 
@@ -215,3 +213,5 @@ class $DATA$ private constructor(
     }
 }
 ```
+Then click on `Define` and choose _Kotlin_ from the drop-down menu. Finally press the `Apply` button to save the changes.
+
