@@ -128,7 +128,7 @@ class $FLEKS_COMPONENT$ private constructor(
         fun $LOWER_FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
             pool.alloc().apply(config)
 
-        private val pool = Pool(AppConfig.POOL_PREALLOCATE) { $FLEKS_COMPONENT$() }
+        private val pool = Pool(AppConfig.POOL_PREALLOCATE, "$FLEKS_COMPONENT$") { $FLEKS_COMPONENT$() }
     }
 
     // Clone a new instance of the component from the pool
@@ -209,7 +209,7 @@ class $DATA$ private constructor(
         fun $LOWER_DATA$(config: $DATA$.() -> Unit ): $DATA$ =
             pool.alloc().apply(config)
 
-        private val pool = Pool(AppConfig.POOL_PREALLOCATE) { $DATA$() }
+        private val pool = Pool(AppConfig.POOL_PREALLOCATE, "$DATA$") { $DATA$() }
     }
 }
 ```
