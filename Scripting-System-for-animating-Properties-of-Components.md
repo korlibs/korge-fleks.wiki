@@ -32,9 +32,9 @@ For saving some time to write Tween classes (derived from TweenBase and TweenLis
 
 ### TweenBase
 
-- Abbreviation: flekstweenbase
+- Abbreviation: flekstween
 - Description: Creates a new Tween Component class for the TweenSequenceSystem in Korge-fleks
-- Edit Variables...: Create new variable "LOWER_DATA" with Expression "decapitalize(DATA)"
+- Edit Variables...: Add Expression decapitalize(DATA) to variable LOWER_DATA
 - Template text:
 
 ``` kotlin
