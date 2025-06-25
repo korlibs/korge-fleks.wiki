@@ -45,18 +45,22 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 
+/**
+ * This Tween is used to animate ...
+ */
 @Serializable @SerialName("$DATA$")
 class $DATA$ private constructor(
-    var value: ...
+    var value: Int? = 42
 
     override var target: Entity = Entity.NONE,
     override var delay: Float? = null,
     override var duration: Float? = null,
     @Serializable(with = EasingAsString::class) override var easing: Easing? = null
-) : TweenBase {
-    // Init an existing tween data instance with data from another tween
-    fun init(from: $DATA$) {
+) : TweenBase<$DATA$> {
+    // Init an existing data instance with data from another one
+    override fun init(from: $DATA$) {
         value = from.value
+
         target = from.target
         delay = from.delay
         duration = from.duration
@@ -65,26 +69,39 @@ class $DATA$ private constructor(
         // easing = Easing.ALL[easing::class.toString().substringAfter('$')]
     }
 
-    // Cleanup the tween data instance manually
-    override fun free() {
+    // Cleanup data instance manually
+    // This is used for data instances when they are a value property of a component
+    override fun cleanup() {
         value = null
+
         target = Entity.NONE
         delay = null
         duration = null
         easing = null
+    }
 
+    // Clone a new data instance from the pool
+    override fun clone(): $DATA$ = pool.alloc().apply { init(from = this@$DATA$ ) }
+
+    // Cleanup the tween data instance manually
+    override fun free() {
+        cleanup()
         pool.free(this)
     }
 
     companion object {
-        // Use this function to get a new instance of a tween from the pool and add it to the tweens list of a component or sub-list
-        fun TweenListBase.$LOWER_DATA$(config: $DATA$.() -> Unit) {
-            tweens.add(pool.alloc().apply(config))
-        }
+        // Use this function to create a new instance of data as value property inside a component
+        fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
+            $DATA$().apply(config)
 
-        private val pool = Pool(preallocate = 0) { $DATA$() }
+        // Use this function to get a new instance of a tween from the pool and add it to the tweens list of a component or sub-list
+        fun TweenListBase.$LOWER_DATA$(config: $DATA$.() -> Unit ) { tweens.add(pool.alloc().apply(config)) }
+
+        private val pool = Pool(AppConfig.POOL_PREALLOCATE, "$DATA$") { $DATA$() }
     }
 }
 ```
 
 ### TweenListBase
+
+TBD
