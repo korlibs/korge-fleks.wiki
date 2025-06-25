@@ -50,13 +50,13 @@ import kotlinx.serialization.Serializable
  */
 @Serializable @SerialName("$DATA$")
 class $DATA$ private constructor(
-    var value: Int? = 42
+    var value: Int? = 42,
 
     override var target: Entity = Entity.NONE,
     override var delay: Float? = null,
     override var duration: Float? = null,
     @Serializable(with = EasingAsString::class) override var easing: Easing? = null
-) : TweenBase<$DATA$> {
+) : TweenBase, Poolable<$DATA$> {
     // Init an existing data instance with data from another one
     override fun init(from: $DATA$) {
         value = from.value
