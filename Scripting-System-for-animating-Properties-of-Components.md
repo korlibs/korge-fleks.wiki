@@ -1,4 +1,4 @@
-Korge-fleks implements a scripting system which is used to statically animate entities. That is done my manipulating specific properties of their components. A so called TweenSequenceComponent contains a list of _actions_ which define an animation script.
+Korge-fleks implements a scripting system which is used to statically animate entities. That is done by manipulating specific properties of their components. A so called TweenSequenceComponent contains a list of _tweens_ (i.e. _actions_) which define an animation script.
 
 Involved systems are:
 
