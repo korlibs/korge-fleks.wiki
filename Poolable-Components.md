@@ -81,7 +81,7 @@ For saving some time to write `Component` classes and also to make that process 
 
 ### PoolableComponent
 
-- Abbreviation: `flekspoolable`
+- Abbreviation: `flekscomponent`
 - Description: `Creates a new Component class for an entity in Korge-fleks`
 - Edit Variables...: Add Expression `decapitalize(FLEKS_COMPONENT)` to variable `LOWER_FLEKS_COMPONENT`
 - Template text:
