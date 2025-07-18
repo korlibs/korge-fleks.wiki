@@ -121,18 +121,18 @@ class $FLEKS_COMPONENT$ private constructor(
         val $FLEKS_COMPONENT$Component = componentTypeOf<$FLEKS_COMPONENT$>()
 
         // Use this function to create a new instance of component data as val inside another component
-        fun static$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
+        fun static$FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit): $FLEKS_COMPONENT$ =
             $FLEKS_COMPONENT$().apply(config)
 
         // Use this function to get a new instance of a component from the pool and add it to an entity
-        fun $LOWER_FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit ): $FLEKS_COMPONENT$ =
+        fun $LOWER_FLEKS_COMPONENT$Component(config: $FLEKS_COMPONENT$.() -> Unit): $FLEKS_COMPONENT$ =
             pool.alloc().apply(config)
 
         private val pool = Pool(AppConfig.POOL_PREALLOCATE, "$FLEKS_COMPONENT$") { $FLEKS_COMPONENT$() }
     }
 
     // Clone a new instance of the component from the pool
-    override fun clone(): $FLEKS_COMPONENT$ = $LOWER_FLEKS_COMPONENT$Component { init(from = this@$FLEKS_COMPONENT$ ) }
+    override fun clone(): $FLEKS_COMPONENT$ = $LOWER_FLEKS_COMPONENT$Component { init(from = this@$FLEKS_COMPONENT$) }
 
     // Initialize the component automatically when it is added to an entity
     override fun World.initComponent(entity: Entity) {
@@ -192,7 +192,7 @@ class $DATA$ private constructor(
     }
 
     // Clone a new data instance from the pool
-    override fun clone(): $DATA$ = $LOWER_DATA$ { init(from = this@$DATA$ ) }
+    override fun clone(): $DATA$ = $LOWER_DATA$ { init(from = this@$DATA$) }
 
     // Cleanup the tween data instance manually
     override fun free() {
@@ -202,11 +202,11 @@ class $DATA$ private constructor(
 
     companion object {
         // Use this function to create a new instance of data as value property inside a component
-        fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
+        fun static$DATA$(config: $DATA$.() -> Unit): $DATA$ =
             $DATA$().apply(config)
 
         // Use this function to get a new instance of the data object from the pool
-        fun $LOWER_DATA$(config: $DATA$.() -> Unit ): $DATA$ =
+        fun $LOWER_DATA$(config: $DATA$.() -> Unit): $DATA$ =
             pool.alloc().apply(config)
 
         private val pool = Pool(AppConfig.POOL_PREALLOCATE, "$DATA$") { $DATA$() }
