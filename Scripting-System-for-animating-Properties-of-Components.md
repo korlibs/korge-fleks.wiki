@@ -81,7 +81,7 @@ class $DATA$ private constructor(
     }
 
     // Clone a new data instance from the pool
-    override fun clone(): $DATA$ = pool.alloc().apply { init(from = this@$DATA$ ) }
+    override fun clone(): $DATA$ = pool.alloc().apply { init(from = this@$DATA$) }
 
     // Cleanup the tween data instance manually
     override fun free() {
@@ -91,11 +91,11 @@ class $DATA$ private constructor(
 
     companion object {
         // Use this function to create a new instance of data as value property inside a component
-        fun static$DATA$(config: $DATA$.() -> Unit ): $DATA$ =
+        fun static$DATA$(config: $DATA$.() -> Unit): $DATA$ =
             $DATA$().apply(config)
 
         // Use this function to get a new instance of a tween from the pool and add it to the tweens list of a component or sub-list
-        fun TweenListBase.$LOWER_DATA$(config: $DATA$.() -> Unit ) { tweens.add(pool.alloc().apply(config)) }
+        fun TweenListBase.$LOWER_DATA$(config: $DATA$.() -> Unit) { tweens.add(pool.alloc().apply(config)) }
 
         private val pool = Pool(AppConfig.POOL_PREALLOCATE, "$DATA$") { $DATA$() }
     }
