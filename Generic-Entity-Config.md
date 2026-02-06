@@ -56,7 +56,7 @@ TODO: Explain how to use layered EntityConfig classes for game oject setup
 For saving some time to write `EntityConfig` data classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
 
 - Abbreviation: `fleksentityconfig`
-- Description: `creates a new EnityConfig data class for a Korge-fleks game`
+- Description: `Creates a new EnityConfig data class for a Korge-fleks game`
 - Template text:
 ```kotlin
 import com.github.quillraven.fleks.*
