@@ -63,7 +63,7 @@ Parameters:
 
 The following are examples of adding assets in `commonAssets(...)` Lambda block.
 
-__Images & Animations from Aseprite
+###### Images & Animations from Aseprite
 
 ```Kotlin
     addImageAse("player_jobe.ase", "export", listOf("legs_stand", "body_fall_attack", ...), "player_jobe")
@@ -77,7 +77,7 @@ __Images & Animations from Aseprite
 Check the different overloaded `addImageAse(...)` functions which allow to export single images with no
 animation to multiple images from different `tags` and `layers` of an Aseprite file.
 
-__Nine-Patch Images (for scalable UI)
+###### Nine-Patch Images (for scalable UI)
 
 ```Kotlin
     addNinePatchImageAse("menu_button.ase", "menu_button")
@@ -88,7 +88,7 @@ __Nine-Patch Images (for scalable UI)
 
 Exports scalable UI elements that preserve corners while stretching edges/center.
 
-__Pixel Fonts
+###### Pixel Fonts
 
 ```Kotlin
     addPixelFont("m5x7_outline.fnt")
