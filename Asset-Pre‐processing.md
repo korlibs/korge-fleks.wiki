@@ -1,4 +1,4 @@
-Asset handling in Korge-fleks iss plitted in two parts:
+Asset handling in Korge-fleks is plitted in two parts:
 
   - Asset pe-processing via Gradle-plugin
   - Asset store for in game access
