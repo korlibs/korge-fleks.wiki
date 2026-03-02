@@ -157,7 +157,7 @@ The following two functions are neede to configure assets in `worldLevelMapAsset
     addLevelMapLdtkFile("world_1.ldtk")
 ```
 Imports a LDtk world level map file. This file needs to follow specific rules for "world" and "level" configuration.
-That is described in a dedicated section of this wiki.
+That is described in a dedicated section _Level map setup in LDtk_ of this wiki.
 
 #### Tile Sets Per Cluster
 
@@ -200,11 +200,46 @@ Additionally to the list above the following asset types can be also added in th
 
 #### Tile Set Images
 
-...
+```Kotlin
+    addTilesetImagePng("ldtk/world_1/common/tileset_planet_background.png")
+```
+
+Imports PNG tile sets referenced with _Tile Sets Per Cluster_ in _3. World Level Map Assets Block_.
+
+Parameter:
+
+- "ldtk/world_1/common/tileset_planet_background.png" - The path to the PNG file relative to the path specified
+  in `worldClusterAssets(...)`, thus, the full path in this example will be `art/ldtk/world1/...`
 
 #### Parallax Bachgrounds
 
-...
+```Kotlin
+    addParallaxImageAse("ase/world_1/common/parallax_background.ase",
+        ParallaxInfo(
+            name = "intro_background",
+            mode = HORIZONTAL_PLANE,
+            offsetY = -42,
+            backgroundLayers = listOf(
+                ParallaxLayerInfo(name = "sky", repeatX = true),
+                ParallaxLayerInfo(name = "clouds_mountains", repeatX = true, speedFactor = 0.02f)
+            ),
+            foregroundLayers = listOf(
+                ParallaxLayerInfo(name = "clouds_layer1", repeatX = true, speedFactor = 0.03f, selfSpeedX = -0.015f)
+            )
+        )
+    )
+```
+
+Parallax Info Configuration:
+
+- `name` - Asset identifier
+- `mode = HORIZONTAL_PLANE` - Parallax effect direction
+- `offsetY = -42` - Vertical offset for alignment of global position
+- `repeatX = true` - Tiles horizontally for continuous scrolling
+- `speedFactor` - Relative scroll speed to the level map (lower = further away)
+- `selfSpeedX` - Independent layer scoll speed
+
+For more in-depth explanation of the parallax configuration check the separate _Parallax Effect_ section in this wiki.
 
 #### Tile Map LDtk files
 
