@@ -1,0 +1,173 @@
+Asset handling in Korge-fleks iss plitted in two parts:
+
+  - Asset pe-processing via Gradle-plugin
+  - Asset store for in game access
+
+Asset pre-processing in Korge-Fleks is configured within the korgeFleks { ... } lambda in your `build.gradle.kts`
+file. This section defines how various assets are automatically converted, optimized, and packaged for your game.
+
+# Overview
+
+The `korgeFleks` block is the main configuration entry point where you:
+
+- Set external tool paths (like Aseprite)
+- Define asset groups and processing rules
+- Configure texture atlas settings
+- Import images, animations, tilesets, and level maps
+
+A typical list of Gradle tasks will be created which will look like the followng:
+
+```
+assets
+    commonAssets
+    world1LevelMapAssets
+    world1CommonAssets
+    world1IntroAssets
+    [...]
+```
+
+`commonAssets` is configured as described in section _2. Common Asset Block_
+Assets which are added in this block are ment to be used throughout the whole game life cycle.
+
+`world1LevelMapAssets` is configured as described in section _3. World Level Map Assets Block_
+
+`world1<CLUSTER>Assets` are configured as described in section _4. World Cluster Assets Block_
+
+With the cluster concept it is possible to split assets for one world into parts and load them on demand
+automatically as the player progresses through the world level map.
+
+# Core Configuration Structure
+
+## 1. External Tool Configuration
+
+```Kotlin
+korgeFleks {
+    asepriteExe = "C:/Tools/Aseprite/Aseprite.exe"
+
+    [...]
+}
+```
+
+Specifies the path to the Aseprite executable, used to export `.ase` (Aseprite) files into images and metadata.
+
+## 2. Common Assets Block
+
+```Kotlin
+korgeFleks {
+    [...]
+
+    commonAssets("art/ase/common") {
+        atlasWidth = 512
+        atlasHeight = 512
+        simplifyJson = false
+
+        [...]
+    }
+
+    [...]
+}
+```
+
+Parameters:
+- `commonAssets("art/ase/common")` - Defines a common assets group with a source directory path relative to the
+  project root folder
+- `atlasWidth = 512` / `atlasHeight = 512` - Sets the texture atlas dimensions for combining multiple images; default
+  is `2048 / 2048`
+- `simplifyJson = true` - Preserves readable (non-minified) JSON output for debugging and inspection; default is
+  `false`
+
+### Asset Types in Common Block
+
+The following are examples of adding assets in `commonAssets(...)` Lambda block.
+
+#### Images & Animations from Aseprite
+
+```Kotlin
+    addImageAse("player_jobe.ase", "export", listOf("legs_stand", "body_fall_attack", ...), "player_jobe")
+```
+Parameters:
+- `"player_jobe.ase"` - Source Aseprite file which is found under `art/ase/common` from the project root
+- `"export"` - Tag filter (exports only frames with this tag)
+- `listOf(...)` - List of specific frame/animation names to extract
+- `"player_jobe"` - Output asset ID for game code reference
+
+Check the different overloaded `addImageAse(...)` functions which allow to export single images with no
+animation to multiple images from different `tags` and `layers` of an Aseprite file.
+
+#### Nine-Patch Images (for scalable UI)
+
+```Kotlin
+    addNinePatchImageAse("menu_button.ase", "menu_button")
+```
+
+Parameter:
+- `"menu_button.ase"` - Source Aseprite file
+- `"menu_button"` - Output asset ID for game code reference
+
+Exports scalable UI elements that preserve corners while stretching edges/center.
+
+#### Pixel Fonts
+
+```Kotlin
+    addPixelFont("m5x7_outline.fnt")
+```
+
+- `"m5x7_outline.fnt"` - Source font file
+
+Imports bitmap font files (.fnt format) into the texture atlas. The font can be accessed by its file name
+`m5x7_outline` (asset ID) from the Asset store in the game code.
+
+## 3. World Level Map Assets Block
+
+```Kotlin
+korgeFleks {
+    [...]
+
+    worldLevelMapAssets(worldName = "world_1", path = "art/ldtk/world_1") {
+        simplifyJson = false
+        [...]
+    }
+
+    [...]
+}
+```
+Parameters:
+- `worldName = "world_1"` - Identifier for this world's level maps
+- `path = "art/ldtk/world_1"` - Source directory for files which are added in this lambda
+
+### Asset Types in World Level map Asset Block
+
+The following two functions are neede to configure assets in `worldLevelMapAssets(...)` lambda block correctly.
+
+#### LDtk Level Map File
+
+```Kotlin
+    addLevelMapLdtkFile("world_1.ldtk")
+```
+Imports a LDtk world level map file. This file needs to follow specific rules for "world" and "level" configuration.
+That is described in a dedicated section of this wiki.
+
+#### Tile Sets Per Cluster
+
+```Kotlin
+    tileSetsPerCluster(clusterName = "common", "tileset_planet_background", "tileset_planet_foreground")
+```
+
+Associates tileset assets with cluster groups for organizational efficiency.
+
+
+## 4. World Cluster Assets Block
+
+[...]
+
+
+# Workflow Summary
+
+The asset pre-processing pipeline:
+
+1. Input: Raw asset files (`.ase`, `.png`, `.ldtk`, `.fnt`)
+2. Processing:
+   - Aseprite files are exported to individual frames
+   - Images are packed into texture atlases
+   - Metadata (animations, tilesets) is generated
+3. Output: Optimized atlases, JSON metadata, and game-ready asset files
