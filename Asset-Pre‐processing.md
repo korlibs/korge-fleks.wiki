@@ -24,16 +24,26 @@ assets
     world1CommonAssets
     world1IntroAssets
     [...]
+    world2CommonAssets
+    world2FirstSectionAssets
+    [...]
 ```
 
-`commonAssets` is configured as described in section _2. Common Asset Block_
+`commonAssets` is configured as described in section _2. Common Asset Block_.
 Assets which are added in this block are ment to be used throughout the whole game life cycle.
 
-`world1LevelMapAssets` is configured as described in section _3. World Level Map Assets Block_
+The gradle tasks after `commonAssets` are ment to be used per "game world". The game world is
+specified by its name `<WORLD>`. Also, assets can be divided into sections (so called clusters) by
+giving it a cluster name `<CLUSTER>`.
 
-`world1<CLUSTER>Assets` are configured as described in section _4. World Cluster Assets Block_
+`<WORLD>LevelMapAssets` is configured as described in section _3. World Level Map Assets Block_.
 
-With the cluster concept it is possible to split assets for one world into parts and load them on demand
+`...LevelMapAssets` is created once per "world". It specifies the LDtk level map file and configuration
+related to the level maps.
+
+`<WORLD><CLUSTER>Assets` are configured as described in section _4. World Cluster Assets Block_.
+
+With the cluster concept it is possible to split assets for a world (--> `<WOLRD>`) into parts (--> `<CLUSTER>`) and load them on demand
 automatically as the player progresses through the world level map.
 
 # Core Configuration Structure
