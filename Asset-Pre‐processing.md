@@ -3,6 +3,8 @@ Asset handling in Korge-fleks is plitted in two parts:
   - Asset pe-processing via Gradle-plugin
   - Asset store for in game access
 
+Here we discuss the _Asset Pre-processing_ part.
+
 Asset pre-processing in Korge-Fleks is configured within the korgeFleks { ... } lambda in your `build.gradle.kts`
 file. This section defines how various assets are automatically converted, optimized, and packaged for your game.
 
