@@ -50,7 +50,9 @@ automatically as the player progresses through the world level map.
 
 # Core Configuration Structure
 
-## 1. External Tool Configuration
+## 1. KorgeFleks Extension
+
+To set up assets for a Korge-fleks game project you need to use the `korgeFleks { ... }` gradle extension in your `build.gradle.kts`.
 
 ```Kotlin
 korgeFleks {
@@ -63,6 +65,9 @@ korgeFleks {
 Specifies the path to the Aseprite executable, used to export `.ase` (Aseprite) files into images and metadata.
 
 ## 2. Common Assets Block
+
+This lambda block defines assets shared across the game, such as common images, animations, nine-patch images and#
+pixel fonts. The life time of these assets are typically throughout the whole game.
 
 ```Kotlin
 korgeFleks {
@@ -131,6 +136,11 @@ Imports bitmap font files (.fnt format) into the texture atlas. The font can be 
 
 ## 3. World Level Map Assets Block
 
+This lambda block sets up and loads a world level map from a LDtk file.
+It defines which tilesets are used per cluster with `tileSetsPerCluster()` in this world map.
+These tileset names must match the tileset names added in `worldClusterAssets { ... }` lambda block.
+The LDtk world level map is divided into world chunks. In LDtk this is technically achieved by one level map per chunk.
+
 ```Kotlin
 korgeFleks {
     [...]
@@ -168,6 +178,9 @@ That is described in a dedicated section _Level map setup in LDtk_ of this wiki.
 Associates tile set assets with cluster groups. This mapping needs to match the config for tile sets in below _World Cluster Asset Block_.
 
 ## 4. World Cluster Assets Block
+
+This lambda block configures assets for a specific cluster within a world (e.g., an level area or section).
+Here you typically add parallax images, cluster-specific images, and tilesets.
 
 ```Kotlin
 korgeFleks {
@@ -256,3 +269,17 @@ The asset pre-processing pipeline:
    - Images are packed into texture atlases
    - Metadata (animations, tilesets) is generated
 3. Output: Optimized atlases, JSON metadata, and game-ready asset files
+
+# Dependencies
+
+Some notes which should be checked so that the asset config is correctly set up.
+
+- Tilesets referenced in `worldLevelMapAssets` via `tileSetsPerCluster(...)` must be added as tilesets in
+  the corresponding `worldClusterAssets`.
+- Parallax layers for the whole world should be added to one `worldClusterAssets` with name "common". This Cluster is then
+  used throughout the whole world level maps.
+- The order matters: define `commonAssets` first, then `worldLevelMapAssets`, and finally all
+  `worldClusterAssets` for that world to ensure all dependencies are resolved.
+- Do not add any lambda block twice or multiple times since the outcome is unpredicted. I.e. add `commonAssets`,
+  `worldLevelMapAssets` for a world and `worldClusterAssets` for a world and cluster name combination
+  only once.
