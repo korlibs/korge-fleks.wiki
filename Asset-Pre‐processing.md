@@ -165,12 +165,50 @@ That is described in a dedicated section of this wiki.
     tileSetsPerCluster(clusterName = "common", "tileset_planet_background", "tileset_planet_foreground")
 ```
 
-Associates tileset assets with cluster groups for organizational efficiency.
-
+Associates tile set assets with cluster groups. This mapping needs to match the config for tile sets in below _World Cluster Asset Block_.
 
 ## 4. World Cluster Assets Block
 
-[...]
+```Kotlin
+korgeFleks {
+    [...]
+
+    worldClusterAssets(worldName = "world_1", clusterName = "common", path = "art") {
+        simplifyJson = false
+
+        [...]
+    }
+
+    [...]
+}
+```
+
+Parameters:
+
+- `worldName = "world_1"` - References the world defined above
+- `clusterName = "common"` - Logical grouping of related assets - here _common_ means that this asset cluster is used throughout all/most of the world level chunks
+- `path = "art"` - Base asset directory for this cluster
+
+### Asset Types in World Cluster Asset Block
+
+Here all asset types from _Common Block_ can be used:
+- [Images & Animations from Aseprite](https://github.com/korlibs/korge-fleks/wiki/Asset-Pre%E2%80%90processing#images--animations-from-aseprite)
+- [Nine-Patch Images (for scalable UI)](https://github.com/korlibs/korge-fleks/wiki/Asset-Pre%E2%80%90processing#nine-patch-images-for-scalable-ui)
+- [Pixel Fonts](https://github.com/korlibs/korge-fleks/wiki/Asset-Pre%E2%80%90processing#pixel-fonts)
+
+Additionally to the list above the following asset types can be also added in this asset cluster:
+
+#### Tile Set Images
+
+...
+
+#### Parallax Bachgrounds
+
+...
+
+#### Tile Map LDtk files
+
+...
 
 
 # Workflow Summary
