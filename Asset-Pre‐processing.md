@@ -256,8 +256,17 @@ For more in-depth explanation of the parallax configuration check the separate _
 
 #### Tile Map LDtk files
 
-...
+```Kotlin
+    addTileMapLDtkFile("ldtk/world_1/intro/intro.ldtk", "starry_sky")
+```
 
+Parameters:
+- `"ldtk/world_1/intro/intro.ldtk"` - relative path to the ldtk file from which the tile map object is created
+- `"starry_sky"` - the name of the level from which the tile map is created 
+
+The tile map object is built up from stacked tiles. It can be used in the same way as a plain image or texture.
+It is not ment to build up a level map which collisions. For that the `addLevelMapLdtkFile(...)` function in
+`worldLevelMapAssets` lambda block should be used.
 
 # Workflow Summary
 
