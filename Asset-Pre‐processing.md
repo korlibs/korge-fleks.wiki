@@ -1,6 +1,6 @@
 Asset handling in Korge-fleks is plitted in two parts:
 
-  - Asset pe-processing via Gradle-plugin
+  - Asset pre-processing via Gradle-plugin
   - Asset store for in game access
 
 Here we discuss the _Asset Pre-processing_ part.
@@ -22,10 +22,11 @@ A typical list of Gradle tasks will be created which will look like the followng
 ```
 assets
     commonAssets
-    world1LevelMapAssets
-    world1CommonAssets
-    world1IntroAssets
+    world1LevelMapAssets    ("LevelMapAssets" created from <WORLD>="world1")
+    world1CommonAssets      (1st "ClusterAssets" created from <WORLD>="world1" and <CLUSTER>="Common")
+    world1IntroAssets       (2nd "ClusterAssets" created from <WORLD>="world1" and <CLUSTER>="Intro")
     [...]
+    world2LevelMapAssets    (creation analog to above)
     world2CommonAssets
     world2FirstSectionAssets
     [...]
@@ -40,7 +41,7 @@ giving it a cluster name `<CLUSTER>`.
 
 `<WORLD>LevelMapAssets` is configured as described in section _3. World Level Map Assets Block_.
 
-`...LevelMapAssets` is created once per "world". It specifies the LDtk level map file and configuration
+`<WORLD>LevelMapAssets` is created once per "world". It specifies the LDtk level map file and configuration
 related to the level maps.
 
 `<WORLD><CLUSTER>Assets` are configured as described in section _4. World Cluster Assets Block_.
@@ -62,11 +63,11 @@ korgeFleks {
 }
 ```
 
-Specifies the path to the Aseprite executable, used to export `.ase` (Aseprite) files into images and metadata.
+Property `asepriteExe` specifies the path to the Aseprite executable, used to export `.ase` files into images and metadata.
 
 ## 2. Common Assets Block
 
-This lambda block defines assets shared across the game, such as common images, animations, nine-patch images and#
+This lambda block defines assets shared across the game, such as common images, animations, nine-patch images and
 pixel fonts. The life time of these assets are typically throughout the whole game.
 
 ```Kotlin
@@ -90,8 +91,8 @@ Parameters:
   project root folder
 - `atlasWidth = 512` / `atlasHeight = 512` - Sets the texture atlas dimensions for combining multiple images; default
   is `2048 / 2048`
-- `simplifyJson = true` - Preserves readable (non-minified) JSON output for debugging and inspection; default is
-  `false`
+- `simplifyJson = false` - Preserves readable (non-minified) JSON output for debugging and inspection; default is
+  `true`
 
 ### Asset Types in Common Block
 
