@@ -4,11 +4,10 @@ Asset handling in Korge-fleks is splitted in two parts:
 
 Here we discuss the _Asset Store_ part.
 
-Asset store is
-- responsible for loading and storing actual assets like graphics, level maps, sounds, etc.
-- automatic loading of assets depending of position in world level map
-
 # Overview
+
+The asset store is responsible to store all kind of game data like graphics, level maps, sounds, etc. and make it
+usable / consumable by entities of a Korge-fleks game.
 
 Assets are separated by two types:
 - CommonAssets
@@ -36,6 +35,15 @@ Good practices for world cluster assets are:
 
 # Asset Store Interface
 
+- `getGameObjectStateConfig(name)` : Get state config for a game object.
+- `getSound(name)` : 
+- `getSpriteTexture(name: String)` :
+- `getBitmapTexture(name)` :
+- `getNinePatchSlice(name)` :
+- `getParallaxLayers(name)` :
+- `getFont(name)` :
+- `getTileSet(name)` :
+- `getTileMap(name)` :
 
 
 to be continued...
