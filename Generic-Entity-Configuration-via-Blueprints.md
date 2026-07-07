@@ -55,31 +55,32 @@ TODO: Explain how to use layered EntityConfig classes for game oject setup
 
 For saving some time to write `EntityConfig` data classes and also to make that process less error prone it is possible to use live templates in Intellij IDEA. Just open in Intellij _Settings -> Live Templates_. In the list choose `Kotlin` and press the `+` button at the top of the list box. Fill in below mentioned fields:
 
-- Abbreviation: `fleksentityconfig`
-- Description: `Creates a new EnityConfig data class for a Korge-fleks game`
+- Abbreviation: `fleksentityblueprint`
+- Description: `Creates a new EnityBlueprint data class for a Korge-fleks game`
 - Template text:
 ```kotlin
 import com.github.quillraven.fleks.*
 import korlibs.korge.fleks.entity.*
-import korlibs.korge.fleks.utils.*
 import kotlinx.serialization.*
 
-@Serializable @SerialName("$ENTITY_CONFIG$")
-data class $ENTITY_CONFIG$(
-    override val name: String
-) : EntityConfig {
+@Serializable @SerialName("$ENTITY_CONFIG$EntityBlueprint")
+data class $ENTITY_CONFIG$EntityBlueprint(
+override val name: String
+
+
+) : EntityBlueprint {
 
     // Function for adding components to this entity
     override fun World.entityConfigure(entity: Entity) : Entity {
-        
+
         entity.configure {
-            
+
         }
         return entity
     }
-    
+
     init {
-        // Register entity config into entity factory for lookup by its name
+        // Register entity blueprint in entity factory for lookup by its name
         EntityFactory.register(this)
     }
 }
