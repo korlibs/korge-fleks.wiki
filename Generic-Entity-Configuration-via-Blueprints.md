@@ -65,7 +65,7 @@ import kotlinx.serialization.*
 
 @Serializable @SerialName("$ENTITY_CONFIG$EntityBlueprint")
 data class $ENTITY_CONFIG$EntityBlueprint(
-override val name: String
+    override val name: String
 
 
 ) : EntityBlueprint {
