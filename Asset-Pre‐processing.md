@@ -20,7 +20,7 @@ The `korgeFleks` block is the main configuration entry point where you:
 A typical list of Gradle tasks will be created which will look like the followng:
 
 ```
-assets
+@korge assets
     commonAssets
     world1LevelMapAssets    ("LevelMapAssets" created from <WORLD>="world1")
     world1CommonAssets      (1st "ClusterAssets" created from <WORLD>="world1" and <CLUSTER>="Common")
@@ -225,7 +225,7 @@ Parameter:
 - "ldtk/world_1/common/tileset_planet_background.png" - The path to the PNG file relative to the path specified
   in `worldClusterAssets(...)`, thus, the full path in this example will be `art/ldtk/world1/...`
 
-#### Parallax Bachgrounds
+#### Parallax Backgrounds
 
 ```Kotlin
     addParallaxImageAse("ase/world_1/common/parallax_background.ase",
