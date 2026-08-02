@@ -1,1 +1,1 @@
-Korge-fleks framework by Marko Koschak is based on Korge Game Engine and Fleks Entity Component System
+Korge-fleks framework by [jobe-m](https://github.com/jobe-m) is based on Korge Game Engine and Fleks Entity Component System
