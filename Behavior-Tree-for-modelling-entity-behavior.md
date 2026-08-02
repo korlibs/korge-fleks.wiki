@@ -23,6 +23,10 @@ class $BTREE_CONFIG$BTree(
     override val btree: BTNode = SequenceNode(
 
     )
+
+    init {
+        BehaviorTreeStorage.register(this)
+    }
 }
 ```
 
