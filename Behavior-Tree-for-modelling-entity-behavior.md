@@ -10,22 +10,28 @@ For saving some time to write `BehaviorTree` classes and also to make that proce
 - Description: `Creates a new BehaviorTree Blueprint data class for a Korge-fleks game`
 - Template text:
 ```kotlin
+import com.github.quillraven.fleks.Entity
 import com.github.quillraven.fleks.World
 import korlibs.korge.fleks.entity.behavior.BTNode
-import korlibs.korge.fleks.entity.behavior.BehaviorTreeBlueprint
+import korlibs.korge.fleks.entity.behavior.BehaviorStorage
 import korlibs.korge.fleks.entity.behavior.SequenceNode
 
-class $BTREE_CONFIG$BTree(
-    override val world: World,
-    override val name: String
-) : BehaviorTreeBlueprint {
+class $BTREE_CONFIG$(
+    override val name: String,
+
+//    private val ...
+) : BehaviorTreeBlueprint() {
 
     override val btree: BTNode = SequenceNode(
 
     )
 
+    override fun World.updateBlackboard(entity: Entity) {
+        // Setup blackboard
+    }
+
     init {
-        BehaviorTreeStorage.register(this)
+        BehaviorStorage.register(this)
     }
 }
 ```
