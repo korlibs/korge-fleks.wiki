@@ -22,6 +22,8 @@ class $BTREE_CONFIG$(
 //    private val ...
 ) : BehaviorTreeBlueprint() {
 
+    // Blackboard for the behavior tree -- it needs to be set up each time when calling update
+
     override val btree: BTNode = SequenceNode(
 
     )
