@@ -11,6 +11,10 @@
 - Each tileset in LDtk which contains tiles which static collision needs to have `collisionConfig` enum assigned in "Enum for tile marking".
 - Once when the order of collision tiles is specified in the project enum section of LDtk for `collisionConfig` it cannot be changed anymore. The reason is that on loading the collision info from the LDtk file in the Korge Gradle plugin `Korge-fleks` the name of a custom data in the tile set is mapped to an integer number.
 
+### Saving collision info
+
+- The collision info needs to be saved into the first tile of a stacked tile list for each cell.
+- The collision info of the top most tile will define the final collison of the cell.
 
 ...
 
